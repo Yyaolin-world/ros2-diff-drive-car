@@ -1,0 +1,11 @@
+# 编译产物：colcon 生成，随时可重建，不进版本库
+build/
+install/
+log/
+
+# 各种工具的运行输出
+frames_*.gv
+frames_*.pdf
+*.log
+__pycache__/
+*.pyc
