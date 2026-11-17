@@ -4,7 +4,7 @@ project(my_bot)
 find_package(ament_cmake REQUIRED)
 
 install(
-  DIRECTORY launch description
+  DIRECTORY launch description config
   DESTINATION share/${PROJECT_NAME}
 )
 

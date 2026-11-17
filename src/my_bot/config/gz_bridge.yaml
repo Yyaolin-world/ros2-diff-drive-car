@@ -1,0 +1,16 @@
+# D3 - Gazebo <-> ROS 2 话题桥接表
+# direction: GZ_TO_ROS 仿真→ROS / ROS_TO_GZ ROS→仿真
+
+# 1. 时钟（最关键）
+- ros_topic_name: "/clock"
+  gz_topic_name: "/clock"
+  ros_type_name: "rosgraph_msgs/msg/Clock"
+  gz_type_name: "ignition.msgs.Clock"
+  direction: GZ_TO_ROS
+
+# 2. 激光雷达（现在还没有传感器，接上备用）
+- ros_topic_name: "/scan"
+  gz_topic_name: "/scan"
+  ros_type_name: "sensor_msgs/msg/LaserScan"
+  gz_type_name: "ignition.msgs.LaserScan"
+  direction: GZ_TO_ROS
