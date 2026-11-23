@@ -9,3 +9,11 @@ frames_*.pdf
 *.log
 __pycache__/
 *.pyc
+*.bak
+*.before_*
+*.pre_*
+_rec*/
+_ev*/
+_s*/
+_push/
+dist/
