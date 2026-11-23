@@ -1,0 +1,7 @@
+<library path="keepout_layer">
+  <class name="my_bot_nav2_plugins/KeepOutLayer"
+         type="my_bot_nav2_plugins::KeepOutLayer"
+         base_class_type="nav2_costmap_2d::Layer">
+    <description>圆形禁区，把半径内格子打成致命障碍</description>
+  </class>
+</library>
