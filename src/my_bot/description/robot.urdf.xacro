@@ -79,7 +79,7 @@
         </visual>
         <collision>
             <geometry>
-                <sphere radius="${wheel_radius}"/>
+                <cylinder radius="${wheel_radius}" length="${wheel_thickness}"/>
             </geometry>
         </collision>
 
@@ -105,7 +105,7 @@
         </visual>
         <collision>
             <geometry>
-                <sphere radius="${wheel_radius}"/>
+                <cylinder radius="${wheel_radius}" length="${wheel_thickness}"/>
             </geometry>
         </collision>
 
@@ -195,6 +195,32 @@
     <gazebo reference="right_wheel"> <material>Gazebo/Blue</material>     </gazebo>
     <gazebo reference="caster_wheel"><material>Gazebo/White</material>    </gazebo>
     <gazebo reference="laser_frame"> <material>Gazebo/DarkGrey</material> </gazebo>
+        <!-- ===== 激光雷达传感器 ===== -->
+    <gazebo reference="laser_frame">
+        <sensor name="laser" type="gpu_lidar">
+            <topic>scan</topic>
+            <ignition_frame_id>laser_frame</ignition_frame_id>
+            <update_rate>10</update_rate>
+            <always_on>1</always_on>
+            <visualize>true</visualize>
+            <lidar>
+                <scan>
+                    <horizontal>
+                        <samples>360</samples>
+                        <resolution>1</resolution>
+                        <min_angle>-3.14159</min_angle>
+                        <max_angle>3.14159</max_angle>
+                    </horizontal>
+                </scan>
+                <range>
+                    <min>0.12</min>
+                    <max>12.0</max>
+                    <resolution>0.01</resolution>
+                </range>
+            </lidar>
+        </sensor>
+    </gazebo>
+    
     <gazebo reference="camera_link"> <material>Gazebo/DarkGrey</material> </gazebo>
 
     <!-- ===== Gazebo 专用：万向轮近乎无摩擦 ===== -->
