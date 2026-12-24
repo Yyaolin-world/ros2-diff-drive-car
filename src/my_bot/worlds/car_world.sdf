@@ -143,20 +143,5 @@
       </link>
     </model>
 
-    <!-- 真实障碍物：半径 1.0 m 的柱子，激光雷达看得见，绕行由真实碰撞+膨胀驱动 -->
-    <model name="pillar">
-      <static>true</static>
-      <pose>0 -1.8 1.0 0 0 0</pose>
-      <link name="link">
-        <collision name="collision">
-          <geometry><cylinder><radius>0.6</radius><length>2.0</length></cylinder></geometry>
-        </collision>
-        <visual name="visual">
-          <geometry><cylinder><radius>0.6</radius><length>2.0</length></cylinder></geometry>
-          <material><ambient>0.85 0.35 0.45 1</ambient><diffuse>0.85 0.35 0.45 1</diffuse></material>
-        </visual>
-      </link>
-    </model>
-
   </world>
 </sdf>

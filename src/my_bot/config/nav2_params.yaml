@@ -190,7 +190,16 @@ local_costmap:
       robot_radius: 0.25
       plugins:
       - voxel_layer
+      - keepout_layer
       - inflation_layer
+      keepout_layer:
+        plugin: "my_bot_nav2_plugins/KeepOutLayer"
+        enabled: true
+        zone_frame: "map"
+        center_x: 0.0
+        center_y: -1.8
+        radius: 1.0
+        keepout_cost: 254
       inflation_layer:
         plugin: nav2_costmap_2d::InflationLayer
         cost_scaling_factor: 3.0
@@ -233,6 +242,7 @@ global_costmap:
       plugins:
       - static_layer
       - obstacle_layer
+      - keepout_layer
       - inflation_layer
       obstacle_layer:
         plugin: nav2_costmap_2d::ObstacleLayer
@@ -256,6 +266,14 @@ global_costmap:
         cost_scaling_factor: 3.0
         inflation_radius: 0.7
       always_send_full_costmap: true
+      keepout_layer:
+        plugin: "my_bot_nav2_plugins/KeepOutLayer"
+        enabled: true
+        zone_frame: "map"
+        center_x: 0.0
+        center_y: -1.8
+        radius: 1.0
+        keepout_cost: 254
 map_server:
   ros__parameters:
     use_sim_time: true

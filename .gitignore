@@ -3,7 +3,7 @@ build/
 install/
 log/
 
-# 各种工具的运行输出
+# 各种工具的运行输出与临时录包
 frames_*.gv
 frames_*.pdf
 *.log
@@ -17,3 +17,5 @@ _ev*/
 _s*/
 _push/
 dist/
+/keepout_*.csv
+/keepout_*_bag/
